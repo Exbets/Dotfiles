@@ -68,6 +68,7 @@
       shotcut # Video Editor
       proton-vpn # Number Blocker Thing
       filen-desktop # Cloud Storage
+      prismlauncher # Block Game
     ];
 
     utils = [
