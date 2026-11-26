@@ -17,20 +17,27 @@
     experimental-features = [ "nix-command" "flakes" ];
   };
 
-  # Hardware
+  # Intel Graphics
+  services.xserver.videoDrivers = [ "modesetting" ];
+
   hardware.graphics = {
     enable = true;
-    enable32Bit = true;
+
+    extraPackages = with pkgs; [
+      intel-media-driver # VA-API
+      vpl-gpu-rt # oneVPL
+      intel-conpute-runtime # OpenCL
+    ];
   };
 
-  fileSystems."/games" = {
-    device = "/dev/disk/by-uuid/2c2c9327-40f1-4530-8faf-e87d5ada56af";
-    fsType = "btrfs";
-    options = [ "subvol=games" "compress=zstd" "noatime" ];
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "iHD";
   };
+
+  hardware.enableRedistributableFirmware = true;
 
   # Networking
-  networking.hostName = "Average"; # Define your hostname.
+  networking.hostName = "TeamBlue"; # Define your hostname.
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -125,7 +132,6 @@
   };
 
   services.gvfs.enable = true;
-  services.flatpak.enable = true;
 
   services.snapper = {
     configs."home" = {
@@ -146,11 +152,16 @@
     };
   };
 
-  # Virt
+  # Containers
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;
   };
+
+  services.udev.extraRules = ''
+    # Keychron G6 HE TurboLink 8K
+    SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d05a", OWNER="dom", MODE="0600"
+  '';
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
