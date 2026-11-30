@@ -26,7 +26,7 @@
     extraPackages = with pkgs; [
       intel-media-driver # VA-API
       vpl-gpu-rt # oneVPL
-      intel-conpute-runtime # OpenCL
+      #intel-conpute-runtime # OpenCL
     ];
   };
 
