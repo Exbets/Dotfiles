@@ -70,8 +70,8 @@
       prismlauncher # Block Game
       proton-vpn # Number Blocker Thing
       filen-desktop # Cloud Storage
-      melonloader-installer
-      librewolf
+      melonloader-installer # Melon Loader
+      librewolf # Another Web Browser
     ];
 
     utils = [
