@@ -55,7 +55,8 @@
       gnome-disk-utility # Gnome Disks
       nautilus # Gnome File Manager
 
-      brave # Web Browser
+      librewolf # Web Browser
+      ungoogled-chromium # Chromium Web Browser
       pavucontrol # Volume Control
       mpv # Video Player
       imv # Image Viewer
@@ -71,7 +72,7 @@
       proton-vpn # Number Blocker Thing
       filen-desktop # Cloud Storage
       melonloader-installer # Melon Loader
-      librewolf # Another Web Browser
+      kdePackages.kdenlive # Video Editor
     ];
 
     utils = [
