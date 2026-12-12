@@ -71,7 +71,6 @@
       prismlauncher # Block Game
       proton-vpn # Number Blocker Thing
       filen-desktop # Cloud Storage
-      melonloader-installer # Melon Loader
       kdePackages.kdenlive # Video Editor
     ];
 
@@ -124,5 +123,5 @@
   # Programs
 
   # Refer to flake for real version.
-  home.stateVersion = "25.11";
+  home.stateVersion = "26.11";
 }
