@@ -8,38 +8,38 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci_prom21" "ahci" "xhci_pci" "usb_storage" "usbhid" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
+  boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/1906a423-5ac2-41d0-ac69-daf968e9de7e";
+    { device = "/dev/disk/by-uuid/2d998ec6-3ccc-4c93-8770-4095cc5c9754";
       fsType = "btrfs";
     };
 
   fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/1906a423-5ac2-41d0-ac69-daf968e9de7e";
+    { device = "/dev/disk/by-uuid/2d998ec6-3ccc-4c93-8770-4095cc5c9754";
       fsType = "btrfs";
       options = [ "subvol=home" ];
     };
 
   fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/1906a423-5ac2-41d0-ac69-daf968e9de7e";
+    { device = "/dev/disk/by-uuid/2d998ec6-3ccc-4c93-8770-4095cc5c9754";
       fsType = "btrfs";
       options = [ "subvol=nix" ];
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/C2AD-6192";
+    { device = "/dev/disk/by-uuid/E0D9-512D";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/2bda0b94-562d-41e9-981a-323eb32af38a"; }
+    [ { device = "/dev/disk/by-uuid/c2f7fdab-db24-410e-bdb4-116d8d9b5342"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

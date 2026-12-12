@@ -33,17 +33,17 @@
         ];
       };
 
-      TeamBlue = nixpkgs.lib.nixosSystem {
+      TeamRed = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-          ./TeamBlue/configuration.nix
+          ./TeamRed/configuration.nix
 
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
 
-            home-manager.users.dom = import ./TeamBlue/home.nix;
+            home-manager.users.dom = import ./TeamRed/home.nix;
 
             home-manager.extraSpecialArgs = {
               inherit inputs;

@@ -17,27 +17,19 @@
     experimental-features = [ "nix-command" "flakes" ];
   };
 
-  # Intel Graphics
-  services.xserver.videoDrivers = [ "modesetting" ];
-
+  # AMD Graphics
   hardware.graphics = {
     enable = true;
+    enable32Bit = true;
 
     extraPackages = with pkgs; [
-      intel-media-driver # VA-API
-      vpl-gpu-rt # oneVPL
-      #intel-conpute-runtime # OpenCL
+      rocmPackages.clr.icd # OpenCL
+      libva # VA-API
     ];
   };
 
-  environment.sessionVariables = {
-    LIBVA_DRIVER_NAME = "iHD";
-  };
-
-  hardware.enableRedistributableFirmware = true;
-
   # Networking
-  networking.hostName = "TeamBlue"; # Define your hostname.
+  networking.hostName = "TeamRed"; # Define your hostname.
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -132,6 +124,7 @@
   };
 
   services.gvfs.enable = true;
+  services.flatpak.enable = true;
 
   services.snapper = {
     configs."home" = {
@@ -169,6 +162,6 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }
