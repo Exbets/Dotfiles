@@ -67,11 +67,11 @@
       gdu # Disk Usage Analyzer
       spotify # Spotify Music
       obs-studio # Screen Recording
-      qbittorrent # Yes
       prismlauncher # Block Game
       proton-vpn # Number Blocker Thing
       filen-desktop # Cloud Storage
       kdePackages.kdenlive # Video Editor
+      discord-canary # Discord
     ];
 
     utils = [
