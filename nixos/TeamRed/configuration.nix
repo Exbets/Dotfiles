@@ -28,6 +28,12 @@
     ];
   };
 
+  # Bluetooth
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   # Networking
   networking.hostName = "TeamRed"; # Define your hostname.
 
