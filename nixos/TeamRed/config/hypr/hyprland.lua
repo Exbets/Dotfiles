@@ -28,6 +28,7 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("HYPRSHOT_DIR", "/home/dom/Pictures/Screenshots")
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
 
 ---------------------
 --- LOOK AND FEEL ---
